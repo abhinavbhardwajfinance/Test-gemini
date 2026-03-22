@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[FULL NAME] | Portfolio</title>
+    
+    <meta name="description" content="Professional portfolio of [FULL NAME], [Your Job Title] based in [City, Country].">
+    <link rel="canonical" href="https://yourusername.github.io/">
+    <meta property="og:title" content="[FULL NAME] | Portfolio">
+    <meta property="og:description" content="Explore my experience in finance, law, and professional certifications.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="google-site-verification" content="your content value">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #000000;
+            --text: #ffffff;
+            --accent: #4da6ff;
+            --secondary: #1a1a1a;
+            --nav-bg: rgba(0, 0, 0, 0.8);
+            --card-bg: #0a0a0a;
+            --transition: 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .light-theme {
+            --bg: #e6f2ff;
+            --text: #001a33;
+            --accent: #0066cc;
+            --secondary: #cce6ff;
+            --nav-bg: rgba(230, 242, 255, 0.9);
+            --card-bg: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: var(--bg); 
+            color: var(--text); 
+            font-family: 'Inter', sans-serif; 
+            line-height: 1.6; 
+            overflow-x: hidden;
+            transition: background var(--transition), color var(--transition);
+        }
+
+        h1, h2, h3, .logo { font-family: 'Cormorant Garamond', serif; }
+
+        /* Canvas Background */
+        #hero-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; opacity: 0.6; pointer-events: none;
+        }
+
+        /* Scroll Progress */
+        #scroll-progress {
+            position: fixed; top: 0; left: 0; height: 3px; background: var(--accent);
+            width: 0%; z-index: 100; transition: width 0.1s;
+        }
+
+        /* Cursor Glow */
+        #cursor-glow {
+            position: fixed; width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(77,166,255,0.15) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%; pointer-events: none; z-index: 1;
+            transform: translate(-50%, -50%); display: none;
+        }
+        @media (min-width: 900px) { #cursor-glow { display: block; } }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 20px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--nav-bg); backdrop-filter: blur(10px);
+            z-index: 1000; transition: transform 0.4s;
+        }
+        nav.hidden { transform: translateY(-100%); }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .logo { font-size: 1.8rem; font-weight: 700; color: var(--accent); cursor: pointer; }
+
+        /* Mobile Nav */
+        #hamburger {
+            position: fixed; top: 15px; right: 15px; width: 48px; height: 48px;
+            background: var(--accent); border: none; border-radius: 8px;
+            display: none; cursor: pointer; z-index: 10000; color: white;
+            font-size: 24px;
+        }
+        #mobile-menu {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5,5,15,0.97); z-index: 9999;
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            gap: 30px;
+        }
+        #mobile-menu a { color: white !important; font-size: 2rem; text-decoration: none; font-family: 'Cormorant Garamond'; }
+
+        /* Sections */
+        section { padding: 100px 10%; min-height: 80vh; position: relative; z-index: 2; }
+        .rv { opacity: 0; transform: translateY(50px); transition: 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .rv.visible { opacity: 1; transform: translateY(0); }
+
+        /* Hero */
+        #hero { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100vh; }
+        .profile-img-container {
+            width: 180px; height: 180px; border-radius: 50%;
+            border: 3px solid var(--accent); padding: 10px;
+            position: relative; margin-bottom: 30px;
+            animation: ringPulse 4s infinite;
+        }
+        @keyframes ringPulse { 0% { box-shadow: 0 0 0 0 rgba(77,166,255,0.4); } 70% { box-shadow: 0 0 0 20px rgba(0,0,0,0); } 100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); } }
+        .profile-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+        .hero-title { font-size: 4rem; margin: 10px 0; }
+        .typewriter { color: var(--accent); font-weight: 600; min-height: 1.2em; }
+
+        /* Cards & Grids */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .card { 
+            background: var(--card-bg); padding: 30px; border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.05); transition: transform 0.1s;
+            transform-style: preserve-3d;
+        }
+
+        /* Skill Bars */
+        .skill-item { margin-bottom: 20px; }
+        .skill-header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+        .bar-bg { background: #333; height: 8px; border-radius: 4px; overflow: hidden; }
+        .bar-fill { background: var(--accent); height: 100%; width: 0; transition: 1.5s ease-out; }
+
+        /* Timeline */
+        .timeline { position: relative; border-left: 2px solid var(--accent); padding-left: 30px; margin-left: 10px; }
+        .timeline-item { position: relative; margin-bottom: 50px; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -39px; top: 5px;
+            width: 16px; height: 16px; border-radius: 50%; background: var(--accent);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 30px; border-radius: 30px; border: 2px solid var(--accent);
+            background: transparent; color: var(--text); cursor: pointer;
+            font-weight: 600; transition: 0.3s; text-decoration: none; display: inline-block;
+            position: relative; overflow: hidden;
+        }
+        .btn-li:hover { background: #0077b5; border-color: #0077b5; color: white; }
+        .btn-cv:hover { background: var(--accent); color: white; }
+
+        /* Admin Panel */
+        #admin-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.95);
+            z-index: 9000; display: none; padding: 50px 5%; overflow-y: auto;
+        }
+        .admin-box { background: #111; color: white; padding: 40px; border-radius: 20px; max-width: 900px; margin: 0 auto; }
+        .admin-tabs { display: flex; overflow-x: auto; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .tab-btn { background: #222; border: none; color: #888; padding: 8px 15px; cursor: pointer; border-radius: 5px; }
+        .tab-btn.active { background: var(--accent); color: white; }
+        .admin-content { display: none; }
+        .admin-content.active { display: block; }
+        input, textarea, select { width: 100%; padding: 12px; margin: 10px 0; background: #222; border: 1px solid #444; color: white; border-radius: 5px; }
+
+        /* Responsiveness */
+        @media (max-width: 900px) {
+            .hero-title { font-size: 2.8rem; }
+            nav { padding: 15px 5%; }
+            .nav-links { display: none; }
+            #hamburger { display: flex; align-items: center; justify-content: center; }
+            section { padding: 80px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="scroll-progress"></div>
+    <div id="cursor-glow"></div>
+    <canvas id="hero-canvas"></canvas>
+
+    <button id="hamburger" aria-label="Menu">☰</button>
+    <div id="mobile-menu">
+        <button id="close-menu" style="position:absolute; top:20px; right:20px; background:none; border:none; color:white; font-size:40px;">✕</button>
+        <a href="#about" class="m-link">About</a>
+        <a href="#experience" class="m-link">Experience</a>
+        <a href="#skills" class="m-link">Skills</a>
+        <a href="#contact" class="m-link">Contact</a>
+    </div>
+
+    <nav id="navbar">
+        <div class="logo" onclick="window.scrollTo(0,0)">[XX]</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="#certifications">Certs</a>
+            <a href="#contact">Contact</a>
+            <button id="theme-toggle" style="background:none; border:none; color:var(--text); cursor:pointer; font-size:1.2rem;">🌓</button>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="profile-img-container rv">
+            <img src="https://via.placeholder.com/180" alt="Profile" id="display-photo" class="profile-img">
+        </div>
+        <p class="rv" id="display-eyebrow" style="letter-spacing: 3px; font-weight: 300; text-transform: uppercase; font-size: 0.8rem;">[Job Title · City, Country]</p>
+        <h1 class="hero-title rv" id="display-name">[FULL NAME]</h1>
+        <p class="typewriter rv" id="display-tagline"></p>
+        
+        <div class="rv" style="margin-top: 30px; display: flex; gap: 15px;">
+            <a href="[https://linkedin.com/in/yourname]" id="display-linkedin" class="btn btn-li">LinkedIn</a>
+            <a href="#" id="display-cv" class="btn btn-cv">Download CV</a>
+        </div>
+        <div style="position: absolute; bottom: 40px; width: 2px; height: 60px; background: linear-gradient(to bottom, var(--accent), transparent);"></div>
+    </section>
+
+    <section id="about">
+        <h2 class="rv" style="font-size: 3rem; margin-bottom: 20px;">01 — About</h2>
+        <div class="grid">
+            <div class="rv">
+                <p id="display-bio1" style="font-size: 1.2rem; margin-bottom: 20px;">[Your story]</p>
+            </div>
+            <div class="rv">
+                <p id="display-bio2" style="color: #888;">[Your personality]</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="rv" style="font-size: 3rem; margin-bottom: 40px;">02 — Experience</h2>
+        <div class="timeline" id="experience-list">
+            </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="rv" style="font-size: 3rem; margin-bottom: 40px;">03 — Skills</h2>
+        <div class="grid">
+            <div class="rv">
+                <h3>Finance & Legal</h3>
+                <div id="finance-skills" style="margin-top: 20px;"></div>
+            </div>
+            <div class="rv">
+                <h3>Tools & Technologies</h3>
+                <div id="tools-tags" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="rv" style="font-size: 3rem; margin-bottom: 40px;">07 — Contact</h2>
+        <div class="grid">
+            <div class="rv">
+                <form action="https://formspree.io/f/your-id" method="POST" id="contact-form">
+                    <input type="text" name="name" placeholder="Name" required>
+                    <input type="email" name="email" placeholder="Email" required>
+                    <textarea name="message" rows="5" placeholder="Message" required></textarea>
+                    <button type="submit" class="btn btn-cv" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+            <div class="rv" id="social-links" style="display: flex; flex-direction: column; gap: 15px;">
+                </div>
+        </div>
+    </section>
+
+    <footer style="padding: 50px 10%; border-top: 1px solid #222; text-align: center;">
+        <p id="display-footer-copy">© 2026 [FULL NAME]. All Rights Reserved.</p>
+        <button onclick="openAdmin()" style="background:none; border:none; color:#444; margin-top: 20px; cursor: pointer;">Admin</button>
+    </footer>
+
+    <div id="admin-overlay">
+        <div class="admin-box">
+            <div id="admin-login-ui">
+                <h2>Admin Login</h2>
+                <input type="password" id="admin-pass-input" placeholder="Password">
+                <button onclick="checkAdminPass()" class="btn btn-cv">Login</button>
+            </div>
+            
+            <div id="admin-main-ui" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2>Dashboard</h2>
+                    <button onclick="closeAdmin()" class="btn">Close</button>
+                </div>
+                <div class="admin-tabs">
+                    <button class="tab-btn active" onclick="showTab('hero-tab', this)">Hero</button>
+                    <button class="tab-btn" onclick="showTab('about-tab', this)">About</button>
+                    <button class="tab-btn" onclick="showTab('skills-tab', this)">Skills</button>
+                    <button class="tab-btn" onclick="showTab('security-tab', this)">Security</button>
+                </div>
+
+                <div id="hero-tab" class="admin-content active">
+                    <label>Name</label><input type="text" id="edit-name">
+                    <label>Eyebrow</label><input type="text" id="edit-eyebrow">
+                    <label>Tagline</label><input type="text" id="edit-tagline">
+                    <button onclick="saveData()" class="btn btn-cv">Save Changes</button>
+                </div>
+                <div id="about-tab" class="admin-content">
+                    <label>Bio 1</label><textarea id="edit-bio1"></textarea>
+                    <label>Bio 2</label><textarea id="edit-bio2"></textarea>
+                    <button onclick="saveData()" class="btn btn-cv">Save Changes</button>
+                </div>
+                <div id="security-tab" class="admin-content">
+                    <label>Change Password</label><input type="password" id="new-pw">
+                    <button onclick="updatePassword()" class="btn">Update Password</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DATA MANAGEMENT
+        const defaultData = {
+            name: "[FULL NAME]",
+            initials: "[XX]",
+            eyebrow: "[Job Title · City, Country]",
+            tagline: "[One line about you]",
+            bio1: "[Your story]",
+            bio2: "[Your personality]",
+            linkedin: "[https://linkedin.com/in/yourname]",
+            email: "your@email.com",
+            skills: [
+                {name: "Corporate Law", val: 90},
+                {name: "Financial Analysis", val: 85}
+            ],
+            tools: ["Excel", "Bloomberg", "Python"],
+            experience: [
+                {title: "Senior Analyst", company: "Finance Firm", year: "2023 - Present"}
+            ]
+        };
+
+        let data = JSON.parse(localStorage.getItem('pf_data')) || defaultData;
+        let adminPw = localStorage.getItem('pf_pw') || 'admin123';
+
+        function renderSite() {
+            document.getElementById('display-name').innerText = data.name;
+            document.getElementById('display-eyebrow').innerText = data.eyebrow;
+            document.getElementById('display-bio1').innerText = data.bio1;
+            document.getElementById('display-bio2').innerText = data.bio2;
+            document.getElementById('display-linkedin').href = data.linkedin;
+            
+            const skillsDiv = document.getElementById('finance-skills');
+            skillsDiv.innerHTML = data.skills.map(s => `
+                <div class="skill-item">
+                    <div class="skill-header"><span>${s.name}</span><span>${s.val}%</span></div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: ${s.val}%"></div></div>
+                </div>
+            `).join('');
+
+            const toolsDiv = document.getElementById('tools-tags');
+            toolsDiv.innerHTML = data.tools.map(t => `<span style="padding: 5px 15px; background: var(--secondary); border-radius: 20px; font-size: 0.8rem;">${t}</span>`).join('');
+
+            const expDiv = document.getElementById('experience-list');
+            expDiv.innerHTML = data.experience.map(e => `
+                <div class="timeline-item rv">
+                    <h3>${e.title}</h3>
+                    <p style="color: var(--accent);">${e.company} | ${e.year}</p>
+                </div>
+            `).join('');
+
+            initTypewriter();
+        }
+
+        // TYPEWRITER
+        function initTypewriter() {
+            const el = document.getElementById('display-tagline');
+            const text = data.tagline;
+            let i = 0;
+            el.innerHTML = '';
+            function type() {
+                if (i < text.length) {
+                    el.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 50);
+                }
+            }
+            type();
+        }
+
+        // THEME ENGINE
+        function setTheme() {
+            const hour = new Date().getHours();
+            const isDay = hour >= 6 && hour < 18;
+            if (isDay) document.body.classList.add('light-theme');
+            else document.body.classList.remove('light-theme');
+        }
+
+        document.getElementById('theme-toggle').onclick = () => {
+            document.body.classList.toggle('light-theme');
+        };
+
+        // SCROLL EFFECTS
+        window.onscroll = () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("scroll-progress").style.width = scrolled + "%";
+
+            // Nav visibility
+            const nav = document.getElementById('navbar');
+            if (winScroll > 100) nav.classList.add('hidden');
+            else nav.classList.remove('hidden');
+
+            // Reveal animations
+            document.querySelectorAll('.rv').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.9) el.classList.add('visible');
+            });
+        };
+
+        // NAV SHOW ON UP-SCROLL
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            const nav = document.getElementById('navbar');
+            if (currentScroll < lastScroll) nav.classList.remove('hidden');
+            lastScroll = currentScroll;
+        });
+
+        // CURSOR
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.getElementById('cursor-glow');
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+        });
+
+        // CANVAS BACKGROUND
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        let blobs = [];
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            blobs = [];
+            for(let i=0; i<6; i++) {
+                blobs.push({
+                    x: Math.random() * canvas.width,
+                    y: Ma
